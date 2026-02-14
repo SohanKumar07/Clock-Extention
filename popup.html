@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Keeper</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Tab Navigation -->
+    <div class="tabs">
+      <button class="tab active" data-tab="clock">🕐 CLOCK</button>
+      <button class="tab" data-tab="stopwatch">⏱️ STOPWATCH</button>
+      <button class="tab" data-tab="timer">⏲️ TIMER</button>
+    </div>
+
+    <!-- Clock Tab -->
+    <div class="tab-content active" id="clock-tab">
+      <div class="current-time" id="currentTime">00:00:00</div>
+      <div class="date" id="currentDate">Loading...</div>
+    </div>
+
+    <!-- Stopwatch Tab -->
+    <div class="tab-content" id="stopwatch-tab">
+      <div class="display" id="stopwatchDisplay">00:00:00.000</div>
+      <div class="controls">
+        <button class="btn btn-start" id="startBtn">START</button>
+        <button class="btn btn-pause" id="pauseBtn" disabled>PAUSE</button>
+        <button class="btn btn-reset" id="resetBtn">RESET</button>
+      </div>
+      <div class="laps" id="laps"></div>
+    </div>
+
+    <!-- Timer Tab -->
+    <div class="tab-content" id="timer-tab">
+      <div class="timer-setup" id="timerSetup">
+        <div class="time-inputs">
+          <div class="input-group">
+            <input type="number" id="timerHours" min="0" max="23" value="0" />
+            <label>HRS</label>
+          </div>
+          <span class="separator">:</span>
+          <div class="input-group">
+            <input type="number" id="timerMinutes" min="0" max="59" value="1" />
+            <label>MIN</label>
+          </div>
+          <span class="separator">:</span>
+          <div class="input-group">
+            <input type="number" id="timerSeconds" min="0" max="59" value="0" />
+            <label>SEC</label>
+          </div>
+        </div>
+        <button class="btn btn-start" id="timerStartBtn">START TIMER</button>
+      </div>
+      <div class="timer-running" id="timerRunning" style="display: none;">
+        <div class="display" id="timerDisplay">00:00:00</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="timerProgress"></div>
+        </div>
+        <div class="controls">
+          <button class="btn btn-pause" id="timerPauseBtn">PAUSE</button>
+          <button class="btn btn-reset" id="timerResetBtn">RESET</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
